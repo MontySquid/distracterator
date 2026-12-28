@@ -32,13 +32,14 @@ input,textarea{font-size:17px;border-radius:12px;border:1.5px solid var(--line);
 
 <style>
 #bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;background:var(--sky);color:#fff}
-#bar h1{flex:1;margin:0;font-size:19px;line-height:1.1;letter-spacing:.2px}
+#bar h1{flex:1;margin:0;font-size:clamp(15px,4.6vw,19px);line-height:1.1;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #back{background:rgba(255,255,255,.18);color:#fff;box-shadow:none;min-height:44px;padding:8px 14px}
 #score{background:#fff;color:var(--sky);border-radius:999px;padding:6px 12px;font-weight:800;font-size:15px;white-space:nowrap}
 </style>
 <header id="bar">
   <button id="back" class="hide" aria-label="Back to games">‹ Games</button>
   <h1 id="ttl">Distracterator 9700</h1>
+  <button id="sosb" data-g="sos" aria-label="SOS calm" style="min-height:36px;padding:4px 12px;background:#ff6a4d;color:#fff;box-shadow:none;font-size:14px;font-weight:800">SOS</button>
   <button id="snd" class="hide" aria-label="Stop sound" style="min-height:36px;padding:4px 12px;background:rgba(255,255,255,.2);color:#fff;box-shadow:none;font-size:14px">♪ Stop</button>
   <span id="score" aria-label="Points">0 pts</span>
 </header>
@@ -82,7 +83,7 @@ h3.sec{font-size:15px;color:var(--soft);margin:20px 2px 10px;font-weight:700}
     </svg>
     <h2>Distracterator<br>9700</h2>
     <p>Brain-busy games for take-off, turbulence and the long bit in between.</p>
-    <div class="row"><button class="go" id="surprise">Surprise me</button><button data-g="calm">Calm corner</button></div>
+    <div class="row"><button class="go" data-g="sos" style="background:#ff6a4d">SOS calm</button><button id="surprise">Surprise me</button><button data-g="calm">Calm corner</button></div>
     <div id="trip"></div>
   </div>
   <input id="find" type="search" placeholder="Find a game or calm tool…" aria-label="Find a game or calm tool" style="margin-bottom:14px"><div class="grid" id="tiles"></div>
@@ -2207,7 +2208,7 @@ const G=[
  {id:'emoji',n:'Emoji films',d:'Name the film from the clues',g:'🎬',c:'#c2417a'},
  {id:'odd',n:'Odd one out',d:'Which doesn’t belong, and why?',g:'1≠',c:'#5b6c2f'},
  {id:'seq',n:'Number patterns',d:'What comes next?',g:'2,4,?',c:'#3d5a99'},
- {id:'simon',n:'Simon',d:'The classic colours-and-sounds sequence game',g:'◔',c:'#1fa34a'},
+ {id:'simon',n:'Simon',d:'The classic colours-and-sounds sequence game',g:'♪●',c:'#1fa34a'},
  {id:'doubles',n:'2048',d:'Slide and join the numbers',g:'2048',c:'#e0a21f'},
  {id:'phrase',n:'Phrase guess',d:'Reveal the hidden phrase letter by letter',g:'A_C',c:'#a33d6b'},
  {id:'jigsaw',n:'Photo puzzle',d:'Swap the pieces to rebuild the picture',g:'⧈',c:'#1f7a6d'},
@@ -2241,7 +2242,7 @@ const tile=x=>`<button class="tile" data-g="${x.id}"><span class="glyph" style="
 $('#tiles').innerHTML=`<h3 class="sec" style="grid-column:1/-1;margin-top:0">Calm &amp; reset</h3><button class="tile calm" data-g="calm"><span class="glyph" style="background:#1d8a5a">~</span><span><b>Calm corner</b><br><small>Breathing patterns, steadying thoughts, grounding, and what plane noises mean</small></span></button>`+G.filter(x=>x.calm).map(tile).join('')+`<h3 class="sec" style="grid-column:1/-1">Games &amp; puzzles</h3>`+G.filter(x=>!x.calm).map(tile).join('');
 
 const stage=$('#stage');
-function open(id){clearT();stage.onpointerdown=null;const g=G.find(x=>x.id==id);$('#home').style.display='none';$('#play').style.display='block';$('#back').classList.remove('hide');$('#ttl').textContent=g?g.n:'Calm corner';scrollTo(0,0);(GAMES[id])()}
+function open(id){clearT();stage.onpointerdown=null;const g=G.find(x=>x.id==id);$('#home').style.display='none';$('#play').style.display='block';$('#back').classList.remove('hide');$('#ttl').textContent=g?g.n:{calm:'Calm corner',sos:'SOS calm'}[id]||'';scrollTo(0,0);(GAMES[id])()}
 function home(){clearT();$('#home').style.display='';$('#play').style.display='none';$('#back').classList.add('hide');$('#ttl').textContent='Distracterator 9700'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)open(b.dataset.g)});
 $('#back').onclick=home;
@@ -2712,6 +2713,22 @@ schulte(){
    b.style.background='var(--good)';b.style.color='#fff';b.disabled=true;next++;$('#nx').textContent=next;
    if(next>n*n){clearT();t=((Date.now()-t0)/1000).toFixed(1);const nb=!best[n]||+t<best[n];if(nb){best[n]=+t;try{localStorage.setItem('d9700sc',JSON.stringify(best))}catch(e){}}win(n,$('#sg'));$('#tm').textContent=`${t}s${nb?' · new best!':''}`;$('#nx').textContent='done'}})}
  start();
+},
+sos(){
+ const TH=["You're safe right now. This feeling will pass.","Breathe out slowly. Longer out than in.","Feel your feet on the floor. You are here.","You've got through this before. You will again.","Nothing to fix right now. Just breathe.","Drop your shoulders. Soften your hands."];
+ const GR=["Look around: name 5 things you can see.","Touch: name 4 things you can feel.","Listen: name 3 things you can hear.","Name 2 things you can smell.","Name 1 thing you can taste."];
+ set(`<style>.sosw{display:grid;place-items:center;height:250px}.so{width:100px;height:100px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd0c4,#ff6a4d);transition:transform 4s ease-in-out}</style>
+ <div class="card" style="text-align:center"><div class="sosw"><div class="so" id="so"></div></div><div class="big" id="sp" style="font-size:30px">Breathe in…</div><p id="st" style="font-size:20px;margin:6px 0 0">${TH[0]}</p></div>
+ <div class="card" style="margin-top:14px;text-align:center"><span class="cat">Grounding</span><p id="sg" style="font-size:20px;margin:4px 0 8px">${GR[0]}</p><button id="gn">Next</button></div>
+ <div class="btns"><button class="alt" data-g="msg">Message someone</button><button id="rain">Play calm rain</button></div>
+ <div class="btns"><button class="go" id="ok">I'm feeling a bit better</button></div>
+ <p class="note">Just follow the circle: breathe in as it grows, out as it shrinks. Nothing else to do.</p>`);
+ let i=0,t=0,g=0;const so=$('#so');
+ const cyc=()=>{const inn=i%2==0;$('#sp').textContent=inn?'Breathe in…':'And slowly out…';so.style.transitionDuration=(inn?4:6)+'s';so.style.transform=`scale(${inn?2:1})`;if(!inn&&i%4==1){t=(t+1)%TH.length;$('#st').textContent=TH[t]}i++;T.push(setTimeout(cyc,(inn?4:6)*1000))};
+ T.push(setTimeout(cyc,300));
+ on('#gn',()=>{g=(g+1)%GR.length;$('#sg').textContent=GR[g]});
+ on('#rain',()=>{playSound('Rain');$('#rain').textContent='Rain playing'});
+ on('#ok',e=>{win(1,e.target);toast('Well done. Be gentle with yourself.');T.push(setTimeout(home,1200))});
 },
 simon(){
  const PADS=[{c:'#1fa34a',l:'#6dff9a',f:392},{c:'#d8302a',l:'#ff8a80',f:329.63},{c:'#e6b800',l:'#fff27a',f:261.63},{c:'#1f63d1',l:'#7fb6ff',f:196},{c:'#8a3fd1',l:'#d4a8ff',f:440},{c:'#e06a1f',l:'#ffc08a',f:523.25}];
