@@ -85,7 +85,7 @@ h3.sec{font-size:15px;color:var(--soft);margin:20px 2px 10px;font-weight:700}
     <div class="row"><button class="go" id="surprise">Surprise me</button><button data-g="calm">Calm corner</button></div>
     <div id="trip"></div>
   </div>
-  <div class="grid" id="tiles"></div>
+  <input id="find" type="search" placeholder="Find a game or calm tool…" aria-label="Find a game or calm tool" style="margin-bottom:14px"><div class="grid" id="tiles"></div>
   <h3 class="sec">Who's playing?</h3>
   <div class="card"><div class="chips" style="margin:0 0 10px"><button data-p="1">Solo</button><button data-p="2">Two players</button></div>
   <div id="names" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px"><input id="n0" aria-label="Player 1 name"><input id="n1" aria-label="Player 2 name"></div>
@@ -670,6 +670,123 @@ A R T L A B|A rising tide lifts all boats
 T D H W|That doesn't hold water
 S the T|Spill the tea`
 };
+Object.assign(ACRO,{
+"Kids' TV":`T the T E|Thomas the Tank Engine
+B the B|Bob the Builder
+P P and his B and W C|Postman Pat and his black and white cat
+F S|Fireman Sam
+W and G|Wallace and Gromit
+the M R|The Magic Roundabout
+P P|Paw Patrol
+I the N G|In the Night Garden
+S S|Sesame Street
+the M S|The Muppet Show
+D M|Danger Mouse
+B M|Button Moon
+M B|Mr Benn
+C P|Captain Pugwash
+I the E|Ivor the Engine
+C G|Camberwick Green
+the W|The Wombles
+B in P|Bananas in Pyjamas
+P S|Play School
+G H|Grange Hill
+T M N T|Teenage Mutant Ninja Turtles
+F R|Fraggle Rock
+S the S|Shaun the Sheep
+the T W C to T|The Tiger Who Came to Tea`,
+"Famous duos":`M and W|Morecambe and Wise
+A and D|Ant and Dec
+T and J|Tom and Jerry
+L and H|Laurel and Hardy
+R and J|Romeo and Juliet
+B and R|Batman and Robin
+S and G|Simon and Garfunkel
+T and D|Torvill and Dean
+F and S|French and Saunders
+B and C|Bonnie and Clyde
+A and C|Antony and Cleopatra
+M and M|Mickey and Minnie
+B and E|Bert and Ernie
+S H and D W|Sherlock Holmes and Doctor Watson
+L and M|Lennon and McCartney
+S and H|Starsky and Hutch
+C and B|Cannon and Ball
+G and S|Gilbert and Sullivan
+R and H|Rodgers and Hammerstein
+M and S|Marks and Spencer
+R and R|Rolls and Royce
+L and L|Little and Large
+P B and J|Peanut butter and jelly
+B and B|Bed and breakfast`,
+"Everyday phrases":`O in a B M|Once in a blue moon
+B a L|Break a leg
+H the N on the H|Hit the nail on the head
+U the W|Under the weather
+C an A and a L|Cost an arm and a leg
+S the B|Spill the beans
+B A the B|Beat around the bush
+H the S|Hit the sack
+O the M|Over the moon
+G S the C S|Give someone the cold shoulder
+B the B|Bite the bullet
+B the M O|Burn the midnight oil
+C C|Cut corners
+K Y C U|Keep your chin up
+P Y S U|Pull your socks up
+B the H|Bury the hatchet
+O the T of M T|On the tip of my tongue
+I the S B|In the same boat
+G the E M|Go the extra mile
+L the C O of the B|Let the cat out of the bag
+N R for the W|No rest for the wicked
+T a R C|Take a rain check
+A B P to S|A bitter pill to swallow
+B Y B|Burst your bubble`,
+"Song titles":`D S M N|Don't Stop Me Now
+I W S|I Will Survive
+M M|Mamma Mia
+L L V L|Livin' La Vida Loca
+T O M|Take On Me
+N G G Y U|Never Gonna Give You Up
+S L T S|Smells Like Teen Spirit
+U F|Uptown Funk
+B to R|Born to Run
+R U T H|Running Up That Hill
+D in the D|Dancing in the Dark
+H D|Hound Dog
+J B G|Johnny B. Goode
+A Y N I L|All You Need Is Love
+L I B|Let It Be
+H C the S|Here Comes the Sun
+I N U|It's Not Unusual
+S I O|Shake It Off
+R in the D|Rolling in the Deep
+S L Y|Someone Like You
+S O Y|Shape of You
+G V|Good Vibrations
+W a W|What a Wonderful World
+G Y B R|Goodbye Yellow Brick Road`,
+"Christmas films":`H A|Home Alone
+T P E|The Polar Express
+I a W L|It's a Wonderful Life
+T N B C|The Nightmare Before Christmas
+T M C C|The Muppet Christmas Carol
+L A|Love Actually
+T H|The Holiday
+M on 34th S|Miracle on 34th Street
+W C|White Christmas
+H the G S C|How the Grinch Stole Christmas
+A C C|A Christmas Carol
+J A|Jingle All the Way
+F C|Fred Claus
+A C|Arthur Christmas
+T S|The Snowman
+D H|Die Hard
+T S C|The Santa Clause
+E S|Edward Scissorhands`
+});
+
 // clean up loose entries: keep the answer readable
 const ACROS=[];for(const[c,t]of Object.entries(ACRO))for(const l of t.split('\n')){const[q,a]=l.split('|');ACROS.push({c,q:q.trim(),a:a.trim()})}
 
@@ -1481,11 +1598,568 @@ F|Sushi means raw fish.|It refers to the vinegared rice.`.split('\n').map(l=>{co
 const CALMTHOUGHTS=["This feeling is uncomfortable, but it will pass. It always has before.","You don't have to fix anything right now. Just breathe out slowly.","Notice your feet. Press them into the floor. You're here.","You've got through hard moments before. You can get through this one.","It's OK to feel anxious. It's your body trying to protect you.","One small thing at a time. What's the next tiny step?","Thoughts are not facts. You can let this one drift past like a cloud.","Drop your shoulders. Unclench your jaw. Soften your hands.","You're doing better than you think.","Be as kind to yourself right now as you would be to a friend.","Name three things you can see that are blue.","This moment is just one moment. The next one may feel different.","Take a sip of water. Feel it, slowly.","You're allowed to take a break from worrying.","Anxiety is loud, but it isn't always right.","Your breath is always with you. Breathe in for four, out for six.","It's fine to ask for help. Is there someone you can message?","Picture somewhere you feel calm. What can you hear there?","You have permission to rest.","Count five slow breaths. That's all you need to do right now.","Wiggle your toes. Roll your shoulders. Come back to your body.","Whatever happens, you'll handle it as it comes.","Feelings rise and fall like waves. You can ride this one.","Give yourself credit for noticing how you feel.","Look up and find something you've never noticed before."];
 
 const pq=t=>t.split('\n').map(l=>{const p=l.split('|');return{q:p[0],a:p[1],w:p.slice(2)}});
+const PAIRS={
+"Landmarks":{q:'In which country is {x}?',d:`the Eiffel Tower|France
+the Colosseum|Italy
+the Statue of Liberty|USA
+the Taj Mahal|India
+the Great Wall|China
+Machu Picchu|Peru
+Petra|Jordan
+Christ the Redeemer|Brazil
+the Sagrada Família|Spain
+the Acropolis|Greece
+the Brandenburg Gate|Germany
+the Leaning Tower of Pisa|Italy
+the Sydney Opera House|Australia
+the Burj Khalifa|United Arab Emirates
+Angkor Wat|Cambodia
+Table Mountain|South Africa
+Mount Fuji|Japan
+Neuschwanstein Castle|Germany
+the Alhambra|Spain
+the Atomium|Belgium
+the Little Mermaid statue|Denmark
+the Kremlin|Russia
+Chichen Itza|Mexico
+Uluru|Australia
+the CN Tower|Canada
+the Golden Gate Bridge|USA
+the Easter Island statues|Chile
+Stonehenge|UK
+Blarney Castle|Ireland
+the Rijksmuseum|Netherlands
+Hagia Sophia|Turkey
+Mont-Saint-Michel|France
+the Charles Bridge|Czechia
+Schönbrunn Palace|Austria
+the Forbidden City|China
+the Petronas Towers|Malaysia
+Marina Bay Sands|Singapore
+the Grand Canyon|USA
+the Galápagos Islands|Ecuador
+Ha Long Bay|Vietnam
+Sugarloaf Mountain|Brazil
+Bran Castle|Romania
+the Trevi Fountain|Italy
+the Louvre|France
+Edinburgh Castle|UK
+the Blue Lagoon|Iceland
+the Belém Tower|Portugal
+the Bruges Belfry|Belgium`},
+"Books & authors":{q:'Who wrote {x}?',d:`Pride and Prejudice|Jane Austen
+Great Expectations|Charles Dickens
+Nineteen Eighty-Four|George Orwell
+Animal Farm|George Orwell
+The Hobbit|J. R. R. Tolkien
+To Kill a Mockingbird|Harper Lee
+The Great Gatsby|F. Scott Fitzgerald
+Jane Eyre|Charlotte Brontë
+Wuthering Heights|Emily Brontë
+Frankenstein|Mary Shelley
+Dracula|Bram Stoker
+Moby-Dick|Herman Melville
+War and Peace|Leo Tolstoy
+Anna Karenina|Leo Tolstoy
+Crime and Punishment|Fyodor Dostoevsky
+The Catcher in the Rye|J. D. Salinger
+Of Mice and Men|John Steinbeck
+Brave New World|Aldous Huxley
+Lord of the Flies|William Golding
+The Lion, the Witch and the Wardrobe|C. S. Lewis
+Charlie and the Chocolate Factory|Roald Dahl
+Matilda|Roald Dahl
+The BFG|Roald Dahl
+Treasure Island|Robert Louis Stevenson
+The Jungle Book|Rudyard Kipling
+Alice's Adventures in Wonderland|Lewis Carroll
+Peter Pan|J. M. Barrie
+The Wind in the Willows|Kenneth Grahame
+Winnie-the-Pooh|A. A. Milne
+Murder on the Orient Express|Agatha Christie
+The Hound of the Baskervilles|Arthur Conan Doyle
+Rebecca|Daphne du Maurier
+Tess of the d'Urbervilles|Thomas Hardy
+Middlemarch|George Eliot
+Emma|Jane Austen
+Oliver Twist|Charles Dickens
+The Time Machine|H. G. Wells
+The War of the Worlds|H. G. Wells
+Little Women|Louisa May Alcott
+The Handmaid's Tale|Margaret Atwood
+Gone with the Wind|Margaret Mitchell
+The Da Vinci Code|Dan Brown
+The Very Hungry Caterpillar|Eric Carle
+The Gruffalo|Julia Donaldson
+Bridget Jones's Diary|Helen Fielding
+Gulliver's Travels|Jonathan Swift
+Robinson Crusoe|Daniel Defoe
+Black Beauty|Anna Sewell
+The Secret Garden|Frances Hodgson Burnett
+The Thorn Birds|Colleen McCullough
+Cloudstreet|Tim Winton
+Harry Potter and the Philosopher's Stone|J. K. Rowling`},
+"Famous paintings":{q:'Who painted {x}?',d:`the Mona Lisa|Leonardo da Vinci
+The Last Supper|Leonardo da Vinci
+The Starry Night|Vincent van Gogh
+Sunflowers|Vincent van Gogh
+The Scream|Edvard Munch
+Girl with a Pearl Earring|Johannes Vermeer
+The Night Watch|Rembrandt
+The Birth of Venus|Sandro Botticelli
+Guernica|Pablo Picasso
+The Persistence of Memory|Salvador Dalí
+Water Lilies|Claude Monet
+Impression, Sunrise|Claude Monet
+The Hay Wain|John Constable
+The Fighting Temeraire|J. M. W. Turner
+The Kiss|Gustav Klimt
+American Gothic|Grant Wood
+The Son of Man|René Magritte
+Campbell's Soup Cans|Andy Warhol
+The Creation of Adam|Michelangelo
+The Garden of Earthly Delights|Hieronymus Bosch
+The Arnolfini Portrait|Jan van Eyck
+The Great Wave off Kanagawa|Hokusai
+Las Meninas|Diego Velázquez
+Liberty Leading the People|Eugène Delacroix
+Nighthawks|Edward Hopper
+The Blue Boy|Thomas Gainsborough
+The Hunters in the Snow|Pieter Bruegel the Elder
+The Laughing Cavalier|Frans Hals
+Going to the Match|L. S. Lowry`},
+"Currencies":{q:'What is the currency of {x}?',d:`Japan|Yen
+the UK|Pound sterling
+the USA|US dollar
+India|Rupee
+China|Yuan
+Switzerland|Swiss franc
+Russia|Rouble
+Mexico|Peso
+Brazil|Real
+South Africa|Rand
+Sweden|Krona
+Norway|Krone
+Poland|Złoty
+Turkey|Lira
+Thailand|Baht
+South Korea|Won
+Saudi Arabia|Riyal
+Australia|Australian dollar
+Canada|Canadian dollar
+New Zealand|New Zealand dollar
+Czechia|Koruna
+Hungary|Forint
+Vietnam|Dong
+Indonesia|Rupiah
+Malaysia|Ringgit
+Egypt|Egyptian pound
+Belgium|Euro`},
+"Languages":{q:'What is the main language of {x}?',d:`Brazil|Portuguese
+Mexico|Spanish
+Austria|German
+the Netherlands|Dutch
+Iran|Persian
+Egypt|Arabic
+Japan|Japanese
+Greece|Greek
+Poland|Polish
+Sweden|Swedish
+Finland|Finnish
+Hungary|Hungarian
+Turkey|Turkish
+Thailand|Thai
+Vietnam|Vietnamese
+South Korea|Korean
+Pakistan|Urdu
+Bangladesh|Bengali
+Ethiopia|Amharic
+Iceland|Icelandic
+Quebec|French
+Wallonia in Belgium|French
+Flanders in Belgium|Dutch
+Norway|Norwegian`},
+"Chemical symbols":{q:'What is the chemical symbol for {x}?',d:`hydrogen|H
+helium|He
+carbon|C
+nitrogen|N
+oxygen|O
+sodium|Na
+magnesium|Mg
+aluminium|Al
+silicon|Si
+phosphorus|P
+sulfur|S
+chlorine|Cl
+potassium|K
+calcium|Ca
+iron|Fe
+copper|Cu
+zinc|Zn
+silver|Ag
+tin|Sn
+gold|Au
+mercury|Hg
+lead|Pb
+uranium|U
+neon|Ne
+argon|Ar
+nickel|Ni
+platinum|Pt
+iodine|I
+fluorine|F
+lithium|Li
+titanium|Ti
+cobalt|Co
+tungsten|W
+chromium|Cr`,rev:'Which element has the symbol {y}?'},
+"Animal babies":{q:'What is a baby {x} called?',d:`cat|Kitten
+dog|Puppy
+cow|Calf
+horse|Foal
+sheep|Lamb
+goat|Kid
+pig|Piglet
+kangaroo|Joey
+swan|Cygnet
+goose|Gosling
+duck|Duckling
+owl|Owlet
+frog|Tadpole
+bear|Cub
+deer|Fawn
+hare|Leveret
+eagle|Eaglet
+seal|Pup
+hen|Chick
+butterfly|Caterpillar
+pigeon|Squab
+platypus|Puggle
+fish|Fry
+beaver|Kit`},
+"Collective nouns":{q:'What is a group of {x} called?',d:`lions|A pride
+crows|A murder
+owls|A parliament
+geese on the ground|A gaggle
+geese in flight|A skein
+wolves|A pack
+bees|A swarm
+whales|A pod
+ants|A colony
+flamingos|A flamboyance
+starlings|A murmuration
+kittens|A kindle
+jellyfish|A smack
+rhinos|A crash
+ferrets|A business
+zebras|A dazzle
+giraffes|A tower
+hippos|A bloat
+larks|An exaltation
+ravens|An unkindness
+sheep|A flock
+monkeys|A troop
+puppies|A litter
+fish|A school`},
+"Classical & musicals":{q:'Who composed {x}?',d:`The Four Seasons|Vivaldi
+Messiah|Handel
+Water Music|Handel
+the Moonlight Sonata|Beethoven
+the Ode to Joy|Beethoven
+The Magic Flute|Mozart
+Eine kleine Nachtmusik|Mozart
+The Nutcracker|Tchaikovsky
+Swan Lake|Tchaikovsky
+The Planets|Gustav Holst
+the Enigma Variations|Edward Elgar
+Boléro|Ravel
+Clair de lune|Debussy
+The Blue Danube|Johann Strauss II
+Carmen|Bizet
+Madama Butterfly|Puccini
+La traviata|Verdi
+Peter and the Wolf|Prokofiev
+The Lark Ascending|Vaughan Williams
+Rhapsody in Blue|Gershwin
+the Brandenburg Concertos|Bach
+Canon in D|Pachelbel
+The Rite of Spring|Stravinsky
+The Phantom of the Opera|Andrew Lloyd Webber
+Cats|Andrew Lloyd Webber
+Hamilton|Lin-Manuel Miranda`},
+"Food around the world":{q:'Which country is {x} most associated with?',d:`paella|Spain
+sushi|Japan
+pizza Margherita|Italy
+haggis|Scotland
+goulash|Hungary
+moussaka|Greece
+pierogi|Poland
+kimchi|South Korea
+pad thai|Thailand
+pho|Vietnam
+tacos|Mexico
+poutine|Canada
+bratwurst|Germany
+fondue|Switzerland
+moules-frites|Belgium
+feijoada|Brazil
+ceviche|Peru
+tagine|Morocco
+bobotie|South Africa
+lamingtons|Australia
+Peking duck|China
+smørrebrød|Denmark
+stroopwafels|Netherlands
+Wiener schnitzel|Austria
+Irish stew|Ireland
+Welsh rarebit|Wales`},
+"Cheeses":{q:'Which country does {x} cheese come from?',d:`Brie|France
+Camembert|France
+Roquefort|France
+Parmesan|Italy
+Mozzarella|Italy
+Gorgonzola|Italy
+Gouda|Netherlands
+Edam|Netherlands
+Feta|Greece
+Halloumi|Cyprus
+Manchego|Spain
+Emmental|Switzerland
+Gruyère|Switzerland
+Stilton|England
+Wensleydale|England
+Jarlsberg|Norway
+Havarti|Denmark
+Herve|Belgium`},
+"Car makers":{q:'Which country does the car maker {x} come from?',d:`Ferrari|Italy
+Lamborghini|Italy
+Fiat|Italy
+Volvo|Sweden
+Saab|Sweden
+Škoda|Czechia
+Toyota|Japan
+Honda|Japan
+Nissan|Japan
+Hyundai|South Korea
+Kia|South Korea
+BMW|Germany
+Audi|Germany
+Porsche|Germany
+Volkswagen|Germany
+Renault|France
+Peugeot|France
+Citroën|France
+SEAT|Spain
+Holden|Australia
+Tesla|USA
+Ford|USA
+Rolls-Royce|UK
+Aston Martin|UK
+Tata|India`},
+"Football grounds":{q:'Which club plays at {x}?',d:`Anfield|Liverpool
+Old Trafford|Manchester United
+the Etihad Stadium|Manchester City
+the Emirates Stadium|Arsenal
+Stamford Bridge|Chelsea
+Elland Road|Leeds United
+Carrow Road|Norwich City
+Villa Park|Aston Villa
+St James' Park|Newcastle United
+Molineux|Wolves
+Portman Road|Ipswich Town
+Bramall Lane|Sheffield United
+Hillsborough|Sheffield Wednesday
+Celtic Park|Celtic
+Ibrox|Rangers
+Craven Cottage|Fulham
+Selhurst Park|Crystal Palace
+Turf Moor|Burnley
+Ewood Park|Blackburn Rovers
+Vicarage Road|Watford
+The Hawthorns|West Bromwich Albion`},
+"Opposites":{q:'What is the opposite of {x}?',d:`ancient|Modern
+generous|Mean
+brave|Cowardly
+transparent|Opaque
+expand|Contract
+victory|Defeat
+ascend|Descend
+maximum|Minimum
+shallow|Deep
+rough|Smooth
+scarce|Plentiful
+permanent|Temporary
+external|Internal
+vertical|Horizontal
+artificial|Natural
+arrive|Depart
+humble|Proud
+accept|Refuse
+inferior|Superior
+include|Exclude
+optimist|Pessimist
+asleep|Awake
+dusk|Dawn
+feast|Famine
+hero|Villain
+question|Answer
+ceiling|Floor`},
+"Synonyms":{q:'Which word means the same as {x}?',d:`enormous|Huge
+rapid|Quick
+weary|Tired
+furious|Angry
+courageous|Brave
+intelligent|Clever
+commence|Begin
+conclude|Finish
+amusing|Funny
+miserable|Sad
+wealthy|Rich
+silent|Quiet
+arduous|Difficult
+timid|Shy
+peculiar|Strange
+tranquil|Calm
+loathe|Hate
+minuscule|Tiny
+elderly|Old
+assist|Help
+purchase|Buy
+renowned|Famous`}
+};
+const EVENTS=`Battle of Hastings|1066
+Magna Carta sealed|1215
+Columbus reaches the Americas|1492
+Henry VIII becomes king|1509
+The Spanish Armada|1588
+The Gunpowder Plot|1605
+Great Fire of London|1666
+England and Scotland unite as Great Britain|1707
+Captain Cook reaches Australia's east coast|1770
+American Declaration of Independence|1776
+French Revolution begins|1789
+Battle of Trafalgar|1805
+Battle of Waterloo|1815
+Victoria becomes queen|1837
+The Penny Black stamp|1840
+Darwin's On the Origin of Species|1859
+London Underground opens|1863
+The telephone is patented|1876
+Eiffel Tower completed|1889
+First powered aeroplane flight|1903
+First World War begins|1914
+BBC founded|1922
+Penicillin discovered|1928
+Sydney Harbour Bridge opens|1932
+Second World War ends|1945
+NHS founded|1948
+Everest first climbed|1953
+The Beatles release Love Me Do|1962
+England win the football World Cup|1966
+First Moon landing|1969
+UK money goes decimal|1971
+Sydney Opera House opens|1973
+Star Wars released|1977
+Live Aid concert|1985
+Berlin Wall falls|1989
+Channel Tunnel opens|1994
+First Harry Potter book published|1997
+Euro notes and coins arrive|2002
+First iPhone launched|2007
+London Olympics|2012`.split('\n').map(l=>{const[e,y]=l.split('|');return{e,y:+y}});
+
 const QCATS={'Mixed bag':null,'General knowledge':QUIZ};for(const[k,v]of Object.entries(QX))QCATS[k]=pq(v);
+for(const[k,o]of Object.entries(PAIRS)){const rows=o.d.split('\n').map(l=>l.split('|')),ans=[...new Set(rows.map(r=>r[1]))],qs=[];
+ rows.forEach(([x,y])=>{qs.push({q:o.q.replace('{x}',x),a:y,w:shuffle(ans.filter(v=>v!=y)).slice(0,3)});if(o.rev){const xs=rows.map(r=>r[0]);qs.push({q:o.rev.replace('{y}',y),a:x[0].toUpperCase()+x.slice(1),w:shuffle(xs.filter(v=>v!=x)).slice(0,3).map(v=>v[0].toUpperCase()+v.slice(1))})}});QCATS[k]=qs}
+QCATS['Which came first?']=[...Array(90)].map(()=>{let a,b;do{[a,b]=shuffle(EVENTS).slice(0,2)}while(a.y==b.y);const f=a.y<b.y?a:b,l=f==a?b:a;return{q:'Which came first?',a:f.e,w:[l.e],why:`${f.e}: ${f.y}. ${l.e}: ${l.y}.`}});
 QCATS['Mixed bag']=Object.values(QCATS).filter(Boolean).flat();
 const ODDS=ODD.concat(ODD2.split('\n').map(l=>{const[i,a,w]=l.split('|');return{i:i.split(','),a,w}}));
 const ECATS={'Films':EMOJI};for(const[k,v]of Object.entries(EMOJIX))ECATS[k]=v.split('\n').map(l=>{const[e,a]=l.split('|');return{e,a}});
 const TCATS={'Deep chat':TALK,...TALKX};
+const TF2=`T|Sea otters hold hands while they sleep.|It stops them drifting apart.
+F|The Great Wall of China is one continuous wall.|It's a series of walls built over centuries.
+T|Cows have best friends and get stressed when separated.|Studies have found lower stress when they're with a preferred companion.
+F|Lightning is hotter than the surface of the Sun… is false.|Actually it's true: lightning can be about five times hotter.
+T|A group of porcupines is called a prickle.|A prickle of porcupines.
+T|The inventor of the Pringles can was buried in one.|Fredric Baur's ashes were placed in a Pringles can.
+F|Ostriches bury their heads in the sand.|They lower their heads to tend their eggs.
+T|Some turtles can breathe through their bottoms.|Several species absorb oxygen this way in winter.
+T|The Eiffel Tower was meant to be temporary.|It was built for the 1889 World's Fair.
+F|Goldfish are naturally gold.|Wild goldfish are greenish-brown; the colour was bred.
+T|Bananas are slightly radioactive.|They contain potassium-40, in harmless amounts.
+T|Scotland has over 400 words for snow.|A university project recorded 421.
+F|Toads give you warts.|Warts are caused by a human virus.
+T|Sloths can hold their breath longer than dolphins.|Up to about 40 minutes.
+T|The shortest commercial flight in the world lasts under two minutes.|Westray to Papa Westray in Orkney.
+F|A duck's quack doesn't echo.|It does: it's just hard to hear.
+T|Avocados are fruits.|Botanically, they're large berries.
+F|Dogs only see in black and white.|They see blues and yellows.
+T|There are more possible chess games than atoms in the observable universe.|The number of possible games is vast.
+T|Cats sleep for around two thirds of their lives.|About 12 to 16 hours a day.
+F|Swallowed chewing gum stays in your stomach for seven years.|It passes through in a few days.
+T|Queen Elizabeth II was a trained mechanic.|She trained during the Second World War.
+T|The blob of toothpaste on a brush has a name: a nurdle.|It's a real term.
+F|Blood is blue inside the body.|It's always red; veins just look blue through skin.
+T|A snail can have thousands of teeth.|Arranged in rows on its tongue.
+T|Bruges has more than 80 bridges.|The name may even come from an old word for bridge.
+T|Belgium produces hundreds of thousands of tonnes of chocolate a year.|It's one of the world's big chocolate makers.
+F|Australia's emu is the world's largest bird.|The ostrich is larger.
+T|Kangaroos use their tails like a fifth leg.|They push off with the tail when moving slowly.
+T|The Sydney Harbour Bridge is nicknamed the Coathanger.|Because of its arch shape.`.split('\n').filter(l=>!l.includes('… is false')).map(l=>{const[a,q,w]=l.split('|');return{q,a:a=='T'?'True':'False',w:[a=='T'?'False':'True'],why:w}});
+const ODD3=`Bruges,Ghent,Antwerp,Rotterdam|Rotterdam|In the Netherlands, not Belgium.
+Cello,Violin,Harp,Saxophone|Saxophone|No strings.
+Mars,Venus,Jupiter,Sirius|Sirius|A star, not a planet.
+Rugby,Netball,Hockey,Darts|Darts|Not a team sport.
+Oak,Maple,Holly,Pine|Pine|A conifer with cones.
+Ruby,Sapphire,Diamond,Amber|Amber|Fossilised tree resin, not a mineral.
+Cheddar,Gouda,Brie,Hummus|Hummus|Not a cheese.
+Leeds,York,Hull,Liverpool|Liverpool|Not in Yorkshire.
+2,4,8,12|12|Not a power of two.
+Sydney,Perth,Melbourne,Wellington|Wellington|In New Zealand.
+Thames,Nile,Amazon,Everest|Everest|A mountain, not a river.
+Salmon,Tuna,Whale,Cod|Whale|A mammal.
+Spoon,Fork,Knife,Plate|Plate|Not cutlery.
+Monday,Tuesday,Friday,August|August|A month.
+Chess,Draughts,Backgammon,Snap|Snap|A card game.
+Pea,Bean,Lentil,Potato|Potato|Not a legume.
+Bat,Owl,Hawk,Eagle|Bat|A mammal, not a bird.
+Iron,Nickel,Cobalt,Aluminium|Aluminium|Not magnetic.
+Mozart,Bach,Handel,Dickens|Dickens|A writer, not a composer.
+Paris,Berlin,Rome,Barcelona|Barcelona|Not a capital.
+Circle,Sphere,Cube,Pyramid|Circle|Flat, not 3D.
+Lettuce,Spinach,Kale,Carrot|Carrot|A root, not a leaf.
+Mercury,Gemini,Apollo,Tesla|Tesla|Not a NASA space programme.
+Koala,Kangaroo,Wombat,Kiwi|Kiwi|A bird from New Zealand.
+Tennis,Golf,Squash,Badminton|Golf|No net.`.split('\n').map(l=>{const[i,a,w]=l.split('|');return{i:i.split(','),a,w}});
+TCATS['Memory lane']=["What was your favourite toy as a child?","Describe your first holiday you can remember.","What did your childhood kitchen smell like?","Who was your best friend at primary school?","What was the first record or CD you bought?","What was your favourite school dinner?","Describe the house you grew up in.","What did you want to be when you grew up?","What's the best birthday party you remember?","What sweets did you buy with pocket money?","Which TV programme did you rush home for?","What was your first car or bike?","Describe a perfect summer day from childhood.","What's a family saying or joke everyone knows?","Who taught you to cook something?","What's the best concert you've been to?","Where did you go on your first date?","What was your favourite song at 18?","Describe a teacher you'll never forget.","What's a smell that takes you straight back?"];
+TCATS['Fun hypotheticals']=["If animals could talk, which would be the rudest?","If you could rename the days of the week, what would they be?","What would your superhero name be?","If you were a flavour of crisps, which?","Which three famous people would you take on a road trip?","If your pet could text you, what would it say?","What would be the title of your autobiography?","If you could add a new room to every house, what would it be?","Which fictional world would you most like to visit?","If you could only wear one colour for a year, which?","What would you name a boat?","If you opened a museum, what would it collect?","What's the most useless superpower you can think of?","If you could make one rule everyone had to follow, what would it be?","Invent a new flavour of ice cream.","If the plane had a theme tune, what would it be?","What would your perfect sandwich contain?","If you could be any age for a week, what age?","Which Olympic sport would you be surprisingly good at?","If you were a famous chef, what would your restaurant be called?"];
+Object.assign(EMOJIX,{});
+ECATS['Christmas']=`🎅🎁🛷|Father Christmas
+⛄🎩🥕|Frosty the Snowman
+🦌🔴👃|Rudolph the Red-Nosed Reindeer
+🔔🔔🔔|Jingle Bells
+⭐🔝🎄|Star on top of the tree
+🥧🍷🦃|Christmas dinner
+🌟👑👑👑|We Three Kings
+🌙🔇🙏|Silent Night
+🎄🏠👦😱|Home Alone
+💚😾🎄|The Grinch
+🧝🍝🍬|Elf
+🚂❄️🎫|The Polar Express
+👻💰🕯️|A Christmas Carol
+⛄🌨️🧒|The Snowman
+🍪🥛🎅|Cookies for Santa
+🧦🔥🏠|Stockings by the fire
+🌿💋|Mistletoe kiss
+🎆🕛🥂|New Year's Eve`.split('\n').map(l=>{const[e,a]=l.split('|');return{e,a}});
+Object.assign(WORDS,{
+"Belgium":"BRUGES GHENT ANTWERP WAFFLES CHOCOLATE BELFRY CANALS TINTIN SMURFS ATOMIUM WATERLOO BRUSSELS FRITES PRALINE LEUVEN MECHELEN",
+"Weather":"SUNSHINE RAINBOW THUNDER LIGHTNING DRIZZLE BREEZE BLIZZARD HURRICANE FOGGY CLOUDY FROST HAILSTONE TORNADO MONSOON HUMID DROUGHT",
+"Colours":"CRIMSON SCARLET TURQUOISE MAGENTA LAVENDER INDIGO VIOLET EMERALD MAROON BEIGE CORAL AMBER IVORY SAPPHIRE BURGUNDY CHARCOAL",
+"Ocean":"DOLPHIN SEAHORSE JELLYFISH OCTOPUS STARFISH LOBSTER TURTLE SEAWEED ANCHOR LIGHTHOUSE HARBOUR SAILBOAT PENGUIN WALRUS SHARK CORAL",
+"Garden":"DAFFODIL TULIP HEDGEHOG SPADE GREENHOUSE LAWNMOWER BLUEBELL ROBIN SUNFLOWER COMPOST BUTTERFLY LAVENDER ROSEMARY SNOWDROP PRIMROSE TROWEL"});
+
+TF.push(...TF2);ODDS.push(...ODD3);
 Object.assign(WORDS,{
 "Music":"GUITAR DRUMMER PIANO VIOLIN TRUMPET ORCHESTRA CHORUS MELODY RHYTHM CONCERT FESTIVAL SAXOPHONE CYMBAL BANJO HARMONICA BALLAD ENCORE MICROPHONE",
 "Sport":"FOOTBALL CRICKET TENNIS SNOOKER RUGBY MARATHON CYCLING SWIMMING ARCHERY HOCKEY BOXING ROWING SAILING GOLFER STADIUM REFEREE TROPHY OLYMPICS",
@@ -1506,7 +2180,7 @@ function mkBufs(c){const L=c.sampleRate*4,mk=f=>{const b=c.createBuffer(1,L,c.sa
  const pink=mk(d=>{let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;for(let i=0;i<L;i++){const w=Math.random()*2-1;b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;d[i]=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.11;b6=w*.115926}});
  const brown=mk(d=>{let l=0;for(let i=0;i<L;i++){const w=Math.random()*2-1;l=(l+.02*w)/1.02;d[i]=l*3.5}});
  return{white,pink,brown}}
-function playSound(n){stopSound();try{if(!AUD.ctx){AUD.ctx=new(window.AudioContext||window.webkitAudioContext)();try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}AUD.b=mkBufs(AUD.ctx)}}catch(e){toast('Sound isn’t available here');return}
+function playSound(n){stopSound();try{if(!AUD.ctx){AUD.ctx=new(window.AudioContext||window.webkitAudioContext)();try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}}if(!AUD.b)AUD.b=mkBufs(AUD.ctx)}catch(e){toast('Sound isn’t available here');return}
  const c=AUD.ctx;c.resume();const out=c.createGain();out.gain.value=AUD.vol;out.connect(c.destination);const src=c.createBufferSource();src.loop=true;
  const flt=(type,f)=>{const x=c.createBiquadFilter();x.type=type;x.frequency.value=f;return x};const gn=v=>{const g=c.createGain();g.gain.value=v;return g};
  const chain=(...n)=>{for(let i=0;i<n.length-1;i++)n[i].connect(n[i+1])};const extra=[];
@@ -1533,7 +2207,11 @@ const G=[
  {id:'emoji',n:'Emoji films',d:'Name the film from the clues',g:'🎬',c:'#c2417a'},
  {id:'odd',n:'Odd one out',d:'Which doesn’t belong, and why?',g:'1≠',c:'#5b6c2f'},
  {id:'seq',n:'Number patterns',d:'What comes next?',g:'2,4,?',c:'#3d5a99'},
- {id:'mem',n:'Memory sequence',d:'Repeat the flashing colours',g:'●●',c:'#b4532a'},
+ {id:'simon',n:'Simon',d:'The classic colours-and-sounds sequence game',g:'◔',c:'#1fa34a'},
+ {id:'doubles',n:'2048',d:'Slide and join the numbers',g:'2048',c:'#e0a21f'},
+ {id:'phrase',n:'Phrase guess',d:'Reveal the hidden phrase letter by letter',g:'A_C',c:'#a33d6b'},
+ {id:'jigsaw',n:'Photo puzzle',d:'Swap the pieces to rebuild the picture',g:'⧈',c:'#1f7a6d'},
+ {id:'countback',n:'Count back',d:'Count down in 3s or 7s',g:'−7',c:'#3d5a99'},
  {id:'sol',n:'Solitaire',d:'Drag or tap the cards',g:'♠♥',c:'#17603f'},
  {id:'shops',n:'I went to the shops',d:'The growing shopping-list memory game',g:'£',c:'#d1495b'},
  {id:'says',n:'Simon says',d:'Follow the instructions, but only when Simon says',g:'S!',c:'#2f7fd1'},
@@ -1546,10 +2224,12 @@ const G=[
  {id:'sudo',n:'Sudoku',d:'Three levels, saves your progress',g:'9×9',c:'#2f6f8f'},
  {id:'ws',n:'Word search',d:'Hunt for hidden words',g:'WS',c:'#6a8d2f'},
  {id:'slide',n:'Sliding puzzle',d:'Slide the tiles into order',g:'15',c:'#8f5a2f'},
- {id:'happy',n:'Happy place',d:'A gentle guided visualisation',g:'☀',c:'#d98b1f',calm:1},
+ {id:'happy',n:'Guided journeys',d:'Happy place, body scan, leaves on a stream',g:'☀',c:'#d98b1f',calm:1},
  {id:'photos',n:'Calm photos',d:'Your favourite faces and places',g:'▣',c:'#1f7a6d',calm:1},
  {id:'msg',n:'Message someone',d:'One tap to reach your people',g:'✉',c:'#c2417a',calm:1},
  {id:'daily',n:'Daily calm',d:'A calm minute a day, with a streak',g:'✓',c:'#1d8a5a',calm:1},
+ {id:'colour',n:'Colour in',d:'Fill mandala patterns with colour',g:'❀',c:'#d94f8a',calm:1},
+ {id:'good',n:'Three good things',d:'Notice what went right today',g:'★',c:'#d9a514',calm:1},
  {id:'relax',n:'Muscle relax',d:'Tense and release, step by step',g:'≈',c:'#41706b',calm:1},
  {id:'sound',n:'Calm sounds',d:'Rain, waves, cabin hum: works offline',g:'♪',c:'#2a7f9e',calm:1},
  {id:'worry',n:'Worry parking',d:'Write it down, then set it aside',g:'P',c:'#7a4fd1',calm:1},
@@ -1565,6 +2245,7 @@ function open(id){clearT();stage.onpointerdown=null;const g=G.find(x=>x.id==id);
 function home(){clearT();$('#home').style.display='';$('#play').style.display='none';$('#back').classList.add('hide');$('#ttl').textContent='Distracterator 9700'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)open(b.dataset.g)});
 $('#back').onclick=home;
+$('#find').oninput=e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('#tiles .tile').forEach(t=>t.style.display=!q||t.textContent.toLowerCase().includes(q)?'':'none');document.querySelectorAll('#tiles h3').forEach(h=>h.style.display=q?'none':'')};
 $('#surprise').onclick=()=>open(pick(G.filter(x=>!x.calm)).id);
 const set=h=>{stage.innerHTML=h};
 const on=(sel,f)=>{const el=stage.querySelector(sel);if(el)el.onclick=f};
@@ -1816,15 +2497,18 @@ sol(){
 },
 talk(){let k='Deep chat',d=deck(TCATS[k]);const show=()=>{set(`<div class="chips sc">${Object.keys(TCATS).map(c=>`<button class="${c==k?'on':''}" data-c="${c}">${c}</button>`).join('')}</div><div class="card"><span class="cat">${k}</span><div class="big" style="font-size:clamp(24px,6.5vw,32px)">${d()}</div><div class="btns"><button class="go" id="n">Next card</button></div></div><p class="note">Take turns answering. No points, just good chat.</p>`);on('#n',show);stage.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{k=b.dataset.c;d=deck(TCATS[k]);show()})};show()},
 happy(){
- const LINES=["Let your eyes rest on the screen, or close them if you like.","Breathe in slowly… and let the breath out even more slowly.","Picture a place where you feel completely safe and calm. It can be real or imagined.","Maybe it's a quiet beach, a garden, a favourite room, or a path through the woods.","Look around. What colours can you see? Notice the light.","What can you hear there? Waves, birds, wind in the trees, or just stillness.","Feel the ground beneath you. Warm sand, soft grass, a comfy chair.","Notice the temperature on your skin. Just right.","Breathe in the air of this place. What does it smell like?","Nobody needs anything from you here. There's nothing to do.","With each breath out, let your shoulders drop a little further.","If a worry drifts in, let it float past like a cloud. Come back to your place.","Stay here as long as you like. This place is always yours to return to.","When you're ready, take a deeper breath, wiggle your fingers, and come back gently."];
+ const SCRIPTS={"Happy place":["Let your eyes rest on the screen, or close them if you like.","Breathe in slowly… and let the breath out even more slowly.","Picture a place where you feel completely safe and calm. It can be real or imagined.","Maybe it's a quiet beach, a garden, a favourite room, or a path through the woods.","Look around. What colours can you see? Notice the light.","What can you hear there? Waves, birds, wind in the trees, or just stillness.","Feel the ground beneath you. Warm sand, soft grass, a comfy chair.","Notice the temperature on your skin. Just right.","Breathe in the air of this place. What does it smell like?","Nobody needs anything from you here. There's nothing to do.","With each breath out, let your shoulders drop a little further.","If a worry drifts in, let it float past like a cloud. Come back to your place.","Stay here as long as you like. This place is always yours to return to.","When you're ready, take a deeper breath, wiggle your fingers, and come back gently."],
+ "Body scan":["Settle into your seat and let it take your weight.","Breathe in through your nose… and out slowly through your mouth.","Bring your attention to the top of your head. Notice any feeling there, without changing it.","Let your forehead soften. Let your eyebrows drop.","Relax your jaw. Let your teeth part slightly. Let your tongue rest.","Notice your neck and shoulders. On the next breath out, let them sink a little.","Feel your arms, heavy and loose, all the way down to your fingertips.","Notice your chest rising and falling, all by itself.","Let your tummy be soft. There's no need to hold it in.","Feel your back against the seat, supported.","Notice your legs: thighs, knees, calves. Let them be heavy.","Feel your feet on the floor. Solid. Steady. Here.","Now feel your whole body at once, breathing gently.","Take one more slow breath. When you're ready, open your eyes and come back."],
+ "Leaves on a stream":["Imagine sitting on a grassy bank beside a slow, gentle stream.","Leaves drift past on the water, one after another, at their own pace.","Whenever a thought pops up, a worry, a picture, a plan, place it on a leaf.","Watch the leaf float slowly downstream, around the bend and out of sight.","There's no need to push the thoughts away, or hold on to them. Just let them float.","If the same thought comes back, that's fine. Put it on another leaf.","If you get caught up in a thought, notice that kindly, and come back to the stream.","Feel the sun on your face and the cool grass beneath you.","Listen to the water. The stream keeps flowing, whatever lands on it.","Thoughts come and go, like leaves. You are the one sitting calmly on the bank.","Take a slow breath in… and a long breath out.","Let one last leaf drift away. When you're ready, come gently back."]};let sc="Happy place";
  let i=0,run=false,au=null,url=null;
  set(`<style>.hp{min-height:300px;display:grid;place-items:center;text-align:center;padding:30px 20px;border-radius:22px;background:linear-gradient(160deg,#1f5f8b,#41706b);color:#fff}.hp p{font-size:clamp(22px,6vw,30px);line-height:1.35;margin:0;transition:opacity 1.5s}</style>
- <div class="hp"><p id="hl">A gentle guided journey to your calm place. About three minutes.</p></div>
+ <div class="chips">${Object.keys(SCRIPTS).map(k=>`<button data-sc="${k}" class="${k==sc?'on':''}">${k}</button>`).join('')}</div><div class="hp"><p id="hl">Choose a journey, then tap Begin. Each takes about three minutes.</p></div>
  <div class="btns"><button class="go" id="hs">Begin</button><button id="hx">Stop</button></div>
  <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:15px"><input type="checkbox" id="hw" checked style="width:auto"> Play soft ocean waves</label>
  <div class="card" style="margin-top:14px"><span class="cat">Your own recording</span><p style="margin:0 0 10px">Add a voice recording from this phone (for example, a calming message from someone she loves) and play it here any time, even offline.</p>
  <input type="file" id="hf" accept="audio/*"><div class="btns"><button class="alt" id="hp">Play my recording</button><button id="hq">Stop recording</button></div><p class="why" id="hm"></p></div>`);
- const show=()=>{const p=$('#hl');p.style.opacity=0;T.push(setTimeout(()=>{if(!$('#hl'))return;p.textContent=LINES[i];p.style.opacity=1;i++;if(i<LINES.length)T.push(setTimeout(show,11000));else{run=false}},1500))};
+ const show=()=>{const p=$('#hl');p.style.opacity=0;T.push(setTimeout(()=>{if(!$('#hl'))return;p.textContent=SCRIPTS[sc][i];p.style.opacity=1;i++;if(i<SCRIPTS[sc].length)T.push(setTimeout(show,11000));else{run=false}},1500))};
+ stage.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{sc=b.dataset.sc;clearT();stage.querySelectorAll('[data-sc]').forEach(x=>x.classList.toggle('on',x==b));$('#hl').textContent=sc+': tap Begin when you are ready.'});
  on('#hs',()=>{clearT();i=0;run=true;if($('#hw').checked&&AUD.name!='Ocean waves')playSound('Ocean waves');show()});
  on('#hx',()=>{clearT();run=false;$('#hl').textContent='Stopped. Tap Begin to start again.';$('#hl').style.opacity=1});
  const load=async()=>{try{const b=await IDB.get('hpaudio');if(b){url=URL.createObjectURL(b);$('#hm').textContent='Recording saved on this phone: '+(b.name||'my recording')}}catch(e){}};load();
@@ -2028,6 +2712,138 @@ schulte(){
    b.style.background='var(--good)';b.style.color='#fff';b.disabled=true;next++;$('#nx').textContent=next;
    if(next>n*n){clearT();t=((Date.now()-t0)/1000).toFixed(1);const nb=!best[n]||+t<best[n];if(nb){best[n]=+t;try{localStorage.setItem('d9700sc',JSON.stringify(best))}catch(e){}}win(n,$('#sg'));$('#tm').textContent=`${t}s${nb?' · new best!':''}`;$('#nx').textContent='done'}})}
  start();
+},
+simon(){
+ const PADS=[{c:'#1fa34a',l:'#6dff9a',f:392},{c:'#d8302a',l:'#ff8a80',f:329.63},{c:'#e6b800',l:'#fff27a',f:261.63},{c:'#1f63d1',l:'#7fb6ff',f:196},{c:'#8a3fd1',l:'#d4a8ff',f:440},{c:'#e06a1f',l:'#ffc08a',f:523.25}];
+ let n=4,seq=[],pos=0,busy=true,strict=false,lives=3,sound=true,best={};try{best=JSON.parse(localStorage.getItem('d9700si'))||{}}catch(e){}
+ const ctx=()=>{if(!AUD.ctx){try{AUD.ctx=new(window.AudioContext||window.webkitAudioContext)();if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}}if(AUD.ctx)AUD.ctx.resume();return AUD.ctx};
+ const tone=(f,ms,type='triangle')=>{if(!sound)return;const c=ctx();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(.35,c.currentTime+.02);g.gain.setValueAtTime(.35,c.currentTime+ms/1000-.05);g.gain.linearRampToValueAtTime(0,c.currentTime+ms/1000);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+ms/1000+.05)};
+ function ui(){const k=n==4?'4':'6';
+  set(`<style>.sim{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(88vw,400px);margin:4px auto 0;aspect-ratio:${n==4?'1':'2/3'};padding:12px;background:#1c2530;border-radius:${n==4?'50%':'28px'}}
+  .sim button{box-shadow:inset 0 -6px 0 rgba(0,0,0,.25);min-height:0;transition:background .08s,filter .08s;filter:brightness(.8)}.sim button.on{filter:brightness(1.25);box-shadow:0 0 28px 6px rgba(255,255,255,.55),inset 0 0 0 4px #fff}
+  ${n==4?'.sim button:nth-child(1){border-radius:100% 8px 8px 8px}.sim button:nth-child(2){border-radius:8px 100% 8px 8px}.sim button:nth-child(3){border-radius:8px 8px 8px 100%}.sim button:nth-child(4){border-radius:8px 8px 100% 8px}':'.sim button{border-radius:18px}'}
+  .hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:36%;aspect-ratio:1;border-radius:50%;background:#1c2530;color:#fff;display:grid;place-items:center;text-align:center;border:6px solid #2c3a48;pointer-events:none}.hub b{font-size:clamp(26px,9vw,44px);line-height:1}.hub small{font-size:12px;opacity:.75;display:block}</style>
+  <div class="chips"><button data-n="4" class="${n==4?'on':''}">4 colours</button><button data-n="6" class="${n==6?'on':''}">6 colours</button><button id="sm" class="${strict?'on':''}">${strict?'Strict':'Relaxed: 3 lives'}</button><button id="snd2" class="${sound?'on':''}">${sound?'Sound on':'Sound off'}</button></div>
+  <div class="sim">${PADS.slice(0,n).map((p,i)=>`<button data-i="${i}" aria-label="Pad ${i+1}" style="background:${p.c}"></button>`).join('')}${n==4?'<div class="hub"><div><b id="ct">–</b><small id="hs">best '+(best[k]||0)+'</small></div></div>':''}</div>
+  ${n==6?`<div class="meta" style="margin-top:10px"><span>Length <b id="ct">–</b></span><span id="hs">best ${best[k]||0}</span></div>`:''}
+  <div class="btns"><button class="go" id="st">Start</button></div><p class="note" id="msg">Watch and listen as the colours light up, then repeat the pattern. One more is added every round.</p>`);
+  stage.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{n=+b.dataset.n;clearT();ui()});
+  on('#sm',()=>{strict=!strict;clearT();ui()});on('#snd2',()=>{sound=!sound;$('#snd2').textContent=sound?'Sound on':'Sound off';$('#snd2').classList.toggle('on',sound)});
+  on('#st',()=>{clearT();ctx();seq=[];lives=3;next()});
+  stage.querySelectorAll('.sim button').forEach(b=>b.onpointerdown=e=>{e.preventDefault();if(busy)return;const i=+b.dataset.i;light(i,220);
+   if(i!==seq[pos]){fail();return}if(++pos==seq.length){busy=true;add(1);if(seq.length%5==0)toast(seq.length+' in a row!');T.push(setTimeout(next,800))}});
+ }
+ const light=(i,ms)=>{const b=stage.querySelectorAll('.sim button')[i];if(!b)return;b.classList.add('on');tone(PADS[i].f,ms);T.push(setTimeout(()=>b.classList.remove('on'),ms))};
+ function next(){seq.push(rnd(0,n-1));play()}
+ function play(){busy=true;pos=0;$('#ct').textContent=seq.length;$('#msg').textContent='Watch and listen…';const gap=Math.max(260,620-seq.length*22);
+  seq.forEach((s,k)=>T.push(setTimeout(()=>light(s,gap*.65),700+k*gap)));T.push(setTimeout(()=>{busy=false;$('#msg').textContent='Your turn: '+seq.length+' to repeat'},700+seq.length*gap))}
+ function fail(){busy=true;tone(110,500,'sawtooth');const k=n==4?'4':'6',got=seq.length-1;
+  if(!strict&&--lives>0){$('#msg').textContent=`Not quite. ${lives} li${lives==1?'fe':'ves'} left: here it is again.`;T.push(setTimeout(play,1300));return}
+  if(got>(best[k]||0)){best[k]=got;try{localStorage.setItem('d9700si',JSON.stringify(best))}catch(e){}toast('New best: '+got+'!')}
+  $('#msg').textContent=`Game over. You remembered ${got} in a row.`;$('#hs').textContent='best '+(best[k]||0);$('#st').textContent='Play again'}
+ ui();
+},
+countback(){
+ let step=7,cur,n,start;
+ const intro=()=>{set(`<div class="card"><span class="cat">Count back</span><p style="margin:0 0 10px">Start from a number and count backwards in steps. It takes just enough concentration to interrupt a spiralling thought.</p>
+ <div class="chips">${[2,3,4,7].map(s=>`<button data-s="${s}" class="${s==step?'on':''}">In ${s}s</button>`).join('')}</div><div class="btns"><button class="go" id="go">Start</button></div></div>`);
+  stage.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{step=+b.dataset.s;intro()});on('#go',run)};
+ function run(){start=step==7?rnd(10,20)*7+rnd(1,6):rnd(40,100);cur=start;n=0;
+  set(`<div class="card" style="text-align:center"><span class="cat">Counting back in ${step}s</span><div class="why" id="trail">${cur}</div><div class="target" id="cu">${cur}</div><p style="margin:0">What comes next?</p>
+  <input id="ci" inputmode="numeric" pattern="[0-9]*" autocomplete="off" style="text-align:center;font-size:28px;margin-top:10px" aria-label="Next number"><div class="btns"><button id="hn">Show me</button><button id="ag">Start again</button></div></div>
+  <p class="note">Breathe out slowly with each number if you like.</p>`);
+  const ci=$('#ci');ci.focus();const nx=()=>cur-step;
+  ci.oninput=()=>{if(+ci.value===nx()&&ci.value!==''){cur=nx();n++;add(1);ci.value='';$('#cu').textContent=cur;$('#trail').textContent=($('#trail').textContent+', '+cur).split(', ').slice(-6).join(', ');
+   if(cur-step<0){win(3,$('#cu'));$('#cu').textContent='Done!';ci.disabled=true;toast(`You counted all the way down: ${n} steps`)}}};
+  on('#hn',()=>{ci.value=nx();ci.dispatchEvent(new Event('input'))});on('#ag',intro)}
+ intro();
+},
+colour(){
+ const PAL=['#ff6a4d','#ff9f80','#ffd36b','#fff2b3','#4fd197','#b7f0cf','#5fa8d8','#bfe0f6','#7a4fd1','#d5c4ff','#e06a8a','#ffc4d6','#8a5a3c','#ffffff'];let col=PAL[0],ringFill=false;
+ const P=(r,a)=>[200+r*Math.cos(a),200+r*Math.sin(a)];
+ function make(){const rings=rnd(5,7),segs=pick([8,10,12,16]);let parts=[];let r0=0;const radii=[0];for(let i=1;i<=rings;i++)radii.push(Math.round(190*Math.pow(i/rings,.85)));
+  parts.push(`<circle cx="200" cy="200" r="${radii[1]}" data-r="0"/>`);
+  for(let ri=1;ri<rings;ri++){const a=radii[ri],b=radii[ri+1],off=(ri%2)*Math.PI/segs,kind=pick(['sec','sec','pet','wave']),seg=kind=='pet'&&Math.random()<.4?segs*2:segs;
+   if(kind!='sec')parts.push(`<path data-r="${ri}b" d="M${P(b,0)}A${b},${b} 0 1,1 ${P(b,Math.PI)}A${b},${b} 0 1,1 ${P(b,0)}ZM${P(a,0)}A${a},${a} 0 1,0 ${P(a,Math.PI)}A${a},${a} 0 1,0 ${P(a,0)}Z" fill-rule="evenodd"/>`);
+   for(let s=0;s<seg;s++){const a0=off+s*2*Math.PI/seg,a1=a0+2*Math.PI/seg,am=(a0+a1)/2;let d;
+    if(kind=='sec')d=`M${P(b,a0)}A${b},${b} 0 0,1 ${P(b,a1)}L${P(a,a1)}A${a},${a} 0 0,0 ${P(a,a0)}Z`;
+    else if(kind=='pet'){const m=(a+b)/2;d=`M${P(a,am)}Q${P(m*1.05,a0)} ${P(b-2,am)}Q${P(m*1.05,a1)} ${P(a,am)}Z`}
+    else{d=`M${P(a,a0)}Q${P(b*1.02,am)} ${P(a,a1)}Z`}
+    parts.push(`<path data-r="${ri}" d="${d}"/>`)}}
+  return parts.join('')}
+ function ui(){set(`<style>#md path,#md circle{fill:#fff;stroke:#2a3640;stroke-width:1.3;cursor:pointer}</style>
+ <div class="card" style="padding:10px"><svg id="md" viewBox="0 0 400 400" style="width:100%;display:block;touch-action:manipulation">${make()}</svg></div>
+ <div class="chips" style="margin-top:12px">${PAL.map(c=>`<button data-c="${c}" aria-label="Colour" style="background:${c};width:44px;${c==col?'outline:3px solid var(--ink);outline-offset:2px':''}"></button>`).join('')}</div>
+ <div class="chips"><button id="rf" class="${ringFill?'on':''}">Fill whole ring</button><button id="np" class="go">New pattern</button></div>
+ <p class="note">Pick a colour, then tap shapes to fill them. No lines to stay inside, no rush.</p>`);
+  $('#md').onclick=e=>{const t=e.target.closest('[data-r]');if(!t)return;if(ringFill)stage.querySelectorAll(`#md [data-r="${t.dataset.r}"]`).forEach(x=>x.style.fill=col);else t.style.fill=col};
+  stage.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{col=b.dataset.c;stage.querySelectorAll('[data-c]').forEach(x=>x.style.outline=x==b?'3px solid var(--ink)':'');});
+  on('#rf',()=>{ringFill=!ringFill;$('#rf').classList.toggle('on',ringFill)});on('#np',ui)}
+ ui();
+},
+jigsaw(){
+ let N=3,src=null,photos=[];
+ const pattern=()=>{const c=document.createElement('canvas');c.width=c.height=900;const x=c.getContext('2d'),h=rnd(0,359);const g=x.createLinearGradient(0,0,900,900);g.addColorStop(0,`hsl(${h} 70% 60%)`);g.addColorStop(1,`hsl(${(h+120)%360} 70% 45%)`);x.fillStyle=g;x.fillRect(0,0,900,900);
+  for(let i=0;i<40;i++){x.fillStyle=`hsla(${(h+rnd(0,240))%360} 80% ${rnd(50,80)}% / .75)`;x.beginPath();x.arc(rnd(0,900),rnd(0,900),rnd(20,140),0,7);x.fill()}return c.toDataURL('image/jpeg',.85)};
+ function start(){let order=shuffle([...Array(N*N).keys()]);while(order.every((v,i)=>v==i))order=shuffle(order);let sel=-1,mv=0;
+  const draw=()=>{set(`<style>.jg{display:grid;gap:2px;max-width:440px;margin:0 auto;background:var(--line);padding:2px;border-radius:10px}.jg button{aspect-ratio:1;min-height:0;padding:0;border-radius:2px;box-shadow:none;background-size:${N*100}% ${N*100}%}.jg .sl{outline:3px solid var(--acc);outline-offset:-3px}</style>
+  <div class="chips"><button data-n="3" class="${N==3?'on':''}">3×3</button><button data-n="4" class="${N==4?'on':''}">4×4</button><button data-n="5" class="${N==5?'on':''}">5×5</button></div>
+  <div class="meta"><span>Tap two pieces to swap them</span><span>${mv} swaps</span></div>
+  <div class="jg" style="grid-template-columns:repeat(${N},minmax(0,1fr))">${order.map((p,i)=>`<button data-i="${i}" class="${i==sel?'sl':''}" aria-label="Piece" style="background-image:url(${src});background-position:${(p%N)/(N-1)*100}% ${Math.floor(p/N)/(N-1)*100}%"></button>`).join('')}</div>
+  <div class="btns"><button id="pk">Peek at the picture</button><button class="go" id="nw">New puzzle</button></div><p class="note">${photos.length?'Puzzles use your Calm photos.':'Add pictures in Calm photos and they become puzzles here too.'}</p>`);
+   stage.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{N=+b.dataset.n;start()});on('#nw',pickSrc);
+   on('#pk',()=>{const g=$('.jg');g.style.backgroundImage=`url(${src})`;g.style.backgroundSize='cover';[...g.children].forEach(c=>c.style.opacity=0);T.push(setTimeout(()=>{[...g.children].forEach(c=>c.style.opacity=1)},1500))});
+   stage.querySelectorAll('.jg button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(sel<0){sel=i;draw();return}if(sel!=i){[order[sel],order[i]]=[order[i],order[sel]];mv++}sel=-1;draw();
+    if(order.every((v,k)=>v==k)){win(N*2,$('.jg'));toast(`Puzzle complete in ${mv} swaps!`)}})};
+  draw()}
+ const pickSrc=()=>{if(photos.length){src=URL.createObjectURL(pick(photos));}else src=pattern();start()};
+ IDB.get('photos').then(v=>{photos=v||[];pickSrc()}).catch(()=>pickSrc());
+},
+phrase(){
+ const POOL=ACROS.map(x=>({c:x.c,a:x.a.replace(/\s*\([^)]*\)/g,'').replace(/^\d+:\s*/,''),q:x.q})).filter(x=>/^[A-Za-z ,'!?.&-]+$/.test(x.a)&&x.a.length<=40&&x.a.split(' ').length>1);
+ const d=deck(POOL);
+ function start(){const x=d(),A=x.a.toUpperCase();let got=new Set(),bad=0,done=false;const L=6;
+  const draw=()=>{const words=A.split(' ');set(`<style>.pw{display:flex;flex-wrap:wrap;gap:12px 18px;justify-content:center;margin:10px 0 16px}.pw span{display:inline-flex;gap:3px}.pw i{display:grid;place-items:center;width:clamp(20px,6vw,28px);height:36px;border-bottom:3px solid var(--ink);font-style:normal;font-weight:850;font-size:clamp(16px,5vw,22px)}.kb2{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}.kb2 button{min-height:44px;padding:0;font-size:16px;border-radius:8px}.kb2 .ok{background:var(--good);color:#fff;box-shadow:none}.kb2 .no{background:var(--line);opacity:.5;box-shadow:none}</style>
+  <div class="card"><div class="meta"><span>${x.c}</span><span>${'♥'.repeat(L-bad)}${'♡'.repeat(bad)}</span></div>
+  <div class="pw">${words.map(w=>`<span>${[...w].map(ch=>/[A-Z]/.test(ch)?`<i>${got.has(ch)||done?ch:''}</i>`:`<i style="border:0">${ch}</i>`).join('')}</span>`).join('')}</div><div id="po"></div>
+  <div class="kb2">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(k=>`<button data-k="${k}" class="${got.has(k)?(A.includes(k)?'ok':'no'):''}" ${got.has(k)||done?'disabled':''}>${k}</button>`).join('')}</div>
+  <div class="btns"><button id="hn">Hint: show the letters</button><button class="go" id="nx">Next phrase</button></div></div><p class="note">Guess the letters to reveal the phrase. Phrases come from the acronym riddles.</p>`);
+   stage.querySelectorAll('.kb2 button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;got.add(k);if(!A.includes(k))bad++;
+    const solved=[...A].every(ch=>!/[A-Z]/.test(ch)||got.has(ch));if(solved){done=true;draw();$('#po').innerHTML='<div class="ans" style="text-align:center">Solved!</div>';win(Math.max(1,L-bad),$('.pw'));return}
+    if(bad>=L){done=true;draw();$('#po').innerHTML=`<p class="why" style="text-align:center">Out of hearts. It was <b>${x.a}</b>.</p>`;miss();return}draw()});
+   on('#hn',()=>{$('#po').innerHTML=`<p class="why" style="text-align:center">First letters: <b>${x.q}</b></p>`});on('#nx',start)};
+  draw()}
+ start();
+},
+doubles(){
+ let B,sc,best=0,over;try{best=+localStorage.getItem('d9700dd')||0}catch(e){}
+ const C={2:'#eee4da',4:'#ede0c8',8:'#f2b179',16:'#f59563',32:'#f67c5f',64:'#f65e3b',128:'#edcf72',256:'#edcc61',512:'#edc850',1024:'#edc53f',2048:'#edc22e'};
+ const addT=()=>{const e=B.map((v,i)=>v?-1:i).filter(i=>i>=0);if(e.length)B[pick(e)]=Math.random()<.9?2:4};
+ function start(){B=Array(16).fill(0);sc=0;over=false;addT();addT();draw()}
+ function slide(row){const r=row.filter(v=>v);for(let i=0;i<r.length-1;i++){if(r[i]==r[i+1]){r[i]*=2;sc+=r[i];if(r[i]==2048)toast('2048! Amazing!');r.splice(i+1,1)}}while(r.length<4)r.push(0);return r}
+ function move(dir){if(over)return;const before=B.join();for(let k=0;k<4;k++){let idx=[0,1,2,3].map(j=>dir=='l'?k*4+j:dir=='r'?k*4+3-j:dir=='u'?j*4+k:(3-j)*4+k);const out=slide(idx.map(i=>B[i]));idx.forEach((i,j)=>B[i]=out[j])}
+  if(B.join()!=before){addT();if(sc>best){best=sc;try{localStorage.setItem('d9700dd',best)}catch(e){}}
+   const can=B.includes(0)||B.some((v,i)=>(i%4<3&&v==B[i+1])||(i<12&&v==B[i+4]));if(!can){over=true;add(Math.floor(sc/200))}draw()}}
+ function draw(){set(`<style>.g48{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:#bbada0;padding:8px;border-radius:14px;max-width:420px;margin:0 auto;touch-action:none}.g48 i{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font-style:normal;font-weight:900;background:rgba(238,228,218,.35);color:#776e65}</style>
+ <div class="meta"><span>Score ${sc}</span><span>Best ${best}</span></div>
+ <div class="g48" id="g48">${B.map(v=>`<i style="${v?`background:${C[v]||'#3c3a32'};color:${v>4?'#fff':'#776e65'};font-size:${v<100?'clamp(26px,8vw,40px)':v<1000?'clamp(22px,7vw,34px)':'clamp(18px,5.5vw,28px)'}`:''}">${v||''}</i>`).join('')}</div>
+ ${over?'<div class="card" style="margin-top:12px;text-align:center"><div class="big" style="font-size:24px">No more moves</div><div class="btns"><button class="go" id="ag">Play again</button></div></div>':''}
+ <div class="btns" style="max-width:300px;margin:12px auto 0;display:grid;grid-template-columns:repeat(3,1fr)"><span></span><button data-d="u" aria-label="Up">↑</button><span></span><button data-d="l" aria-label="Left">←</button><button data-d="d" aria-label="Down">↓</button><button data-d="r" aria-label="Right">→</button></div>
+ <div class="btns"><button id="ns">New game</button></div><p class="note">Swipe the board (or use the arrows) to slide all the tiles. Matching numbers join together. Can you reach 2048?</p>`);
+  stage.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>move(b.dataset.d));on('#ns',start);on('#ag',start);
+  const g=$('#g48');let sx,sy;g.onpointerdown=e=>{sx=e.clientX;sy=e.clientY;g.setPointerCapture(e.pointerId)};g.onpointerup=e=>{const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<25)return;move(Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'))}}
+ document.onkeydown=e=>{if(!$('#g48'))return;const m={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d'}[e.key];if(m){e.preventDefault();move(m)}};
+ start();
+},
+good(){
+ let E=[];try{E=JSON.parse(localStorage.getItem('d9700gt'))||[]}catch(e){}
+ const PR=['Something that made me smile today…','Someone I’m grateful for…','A small thing that went well…','Something I’m looking forward to…','Something beautiful I noticed…','Something I did that I’m proud of…','A comfort I’m glad to have…'];
+ const ui=()=>{const ps=shuffle(PR).slice(0,3);set(`<div class="card"><span class="cat">Three good things</span><p style="margin:0 0 10px">Anxiety pulls attention to what might go wrong. Noticing what's going right gently balances it.</p>
+ <div class="five">${ps.map((p,i)=>`<input placeholder="${p}" aria-label="${p}" id="g${i}">`).join('')}</div><div class="btns"><button class="go" id="gs">Save today's good things</button></div></div>
+ ${E.length?`<div class="card" style="margin-top:14px"><span class="cat">Looking back</span>${E.slice(-10).reverse().map(e=>`<div style="margin:10px 0"><b style="font-size:14px;color:var(--soft)">${e.d}</b><ul style="margin:4px 0;padding-left:20px">${e.t.map(t=>`<li>${t.replace(/</g,'&lt;')}</li>`).join('')}</ul></div>`).join('')}</div>`:''}
+ <p class="note">Saved on this device only.</p>`);
+  on('#gs',e=>{const t=[0,1,2].map(i=>$('#g'+i).value.trim()).filter(Boolean);if(!t.length)return;E.push({d:new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}),t});try{localStorage.setItem('d9700gt',JSON.stringify(E))}catch(_){}win(2,e.target);ui()})};
+ ui();
 },
 tf(){const d=deck(TF);mc(()=>d(),10)},
 calm(){

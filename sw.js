@@ -1,5 +1,5 @@
 // Distracterator 9700 offline cache. Change VERSION whenever you upload new files.
-const VERSION = 'd9700-v1';
+const VERSION = 'd9700-v2';
 const FILES = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
